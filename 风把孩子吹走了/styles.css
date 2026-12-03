@@ -1,0 +1,40 @@
+/* 只有一件事要保证：画布贴边、没有滚动条、没有白底闪一下 */
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #05060a;
+  color: #e8eefc;
+  font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#stage canvas {
+  display: block;
+  border-radius: 2px;
+  box-shadow: 0 0 90px rgba(90, 130, 220, 0.14);
+  /* 手机上拖动不要选中 / 高亮 */
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+}
+
+noscript {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  color: #8fa4cc;
+}
